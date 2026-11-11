@@ -50,6 +50,9 @@ New-Item -ItemType Directory -Force -Path "$OutputFolder/Maps"
 New-Item -ItemType Directory -Force -Path "$OutputFolder/characters"
 & $PAKR "./resources/assets_raw/characters/stormcaller" "$OutputFolder/characters/stormcaller.pak" "assets/characters/stormcaller"
 
+New-Item -ItemType Directory -Force -Path "$OutputFolder/items"
+& $PAKR "./resources/assets_raw/items" "$OutputFolder/items.pak" "assets/items"
+
 & $PAKR "$ClientBuildFolder/shaders" "$OutputFolder/shaders.pak" "Shaders"
 
 & $PAKR "./resources/data" "$OutputFolder/data.pak" "data"
