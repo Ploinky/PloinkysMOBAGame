@@ -11,4 +11,7 @@
     <transform collision_radius="20" />
     <pickupable />
     <network sync_movement="false" />
+    <useable
+        abilityId="setdevice"
+    />
 </entity>

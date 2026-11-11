@@ -32,6 +32,9 @@ void CInventorySystem::OnPickUpEntityAttempt(CServerGameState* pGameState, const
 
     pInventory->vecEntitiesInInventory.push_back(evt.idTargetUnit);
 
+    pGameState->RemoveTransform(evt.idTargetUnit);
+    pGameState->RemovePickupable(evt.idTargetUnit);
+
     pGameState->EmitEvent(CPickedUpEvent(evt.idUnit, evt.idTargetUnit));
 }
 

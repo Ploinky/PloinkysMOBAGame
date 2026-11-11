@@ -74,6 +74,8 @@ void CRenderer::LoadResources(CClientAssetManager* pAssetManager) {
 	m_pAssetManager->LoadTexture("assets/Persons/chess_person/particle.png");
 	m_pAssetManager->LoadTexture("assets/characters/stormcaller/abilities/stormbolt.png");
 
+	m_hNoTexture = m_pAssetManager->LoadTexture("assets/shared/missing_texture.bmp");
+
 #ifdef NAV_DEBUG
 	FlatUnlitShaderVertex_t vertices[4] = {
 		{{0, 10, 0}, {1, 0, 0, 1}},
@@ -238,7 +240,11 @@ void CRenderer::Draw(RenderCommand_t cmd) {
 		m_pGraphicsEngine->BindVertexShaderConstantBuffer(2, m_hBillboardFrameConstBuffer);
 	}
 
-	m_pGraphicsEngine->BindTexture(0, cmd.hTexture);
+	if (cmd.hTexture != INVALID_HANDLE) {
+		m_pGraphicsEngine->BindTexture(0, cmd.hTexture);
+	} else {
+		m_pGraphicsEngine->BindTexture(0, m_hNoTexture);
+	}
 
 	if(cmd.eType == ERenderCommandType::SKINNED_MESH) {
 		m_pGraphicsEngine->SetVertexBuffer(0, cmd.hVertexBuffer, sizeof(SkinnnedMeshShaderVertex_t), 0); // TODO glb_shader_vertex_t ??

@@ -268,6 +268,8 @@ void Client::OnMessageReceived(PlayerID playerId, std::vector<uint8_t>* data) {
         CUseEntityAttemptEvent evt = CUseEntityAttemptEvent();
         evt.idUser = pPlayer->unit;
         evt.idEntity = useCommand.idEntity;
+        evt.x = useCommand.x;
+        evt.y = useCommand.y;
         m_game.Input(evt);
     }
     }

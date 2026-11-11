@@ -125,6 +125,8 @@ private:
     std::vector<RenderCommand_t> m_vecCommands;
     std::vector<UIRenderCommand_t> m_vecUICommands;
 
+    HTexture m_hNoTexture;
+
     void UploadModelToGPU(ModelAsset_t& modelAsset);
     Mesh* LoadMesh(GLBModelMesh glbMesh);
     ModelNode* LoadNode(GLBNode glbNode);
