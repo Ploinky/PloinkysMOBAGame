@@ -24,6 +24,7 @@ CLoadingState::CLoadingState(IClientStateHandler* pStateHandler, int iWidth, int
 		m_pAssetManager->LoadPakFile("characters/stormcaller.pak");
 		m_pAssetManager->LoadPakFile("data.pak");
 		m_pAssetManager->LoadPakFile("items.pak");
+		m_pAssetManager->LoadPakFile("shared.pak");
 #else
 		m_pAssetManager->LoadGLBModel("map1", "assets/maps/map1/map1.glb");
 		m_pAssetManager->LoadGLBModel("football_person", "assets/Persons/chess_person/chess_person.glb");
