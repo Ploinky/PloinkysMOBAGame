@@ -1213,10 +1213,8 @@ void Game::Action(EInputAction eAction) {
     }
 
     if(eAction == EInputAction::GAME_CAST_SPELL_1) {
-        Logger::FormatMsg("Attempting to cast spell 1");
         switch(m_vecAbilities[0].eTargetType) {
             case EAbilityTargetType::UNIT:
-                Logger::FormatMsg("Unit targeted");
                 if (idUnitUnderCursor != UNIT_ID_NONE) {
                     Logger::FormatMsg("At unit %lld", idUnitUnderCursor);
                     CastTargetCommandPacket cmd = CastTargetCommandPacket();
@@ -1226,7 +1224,6 @@ void Game::Action(EInputAction eAction) {
                 }
                 break;
             default:
-                Logger::FormatMsg("Point targeted");
                 float x, y;
                 TestIntersect(renderer, m_mousePos[0], m_mousePos[1], &x, &y);
                 
@@ -1240,10 +1237,8 @@ void Game::Action(EInputAction eAction) {
         }
     }
     if(eAction == EInputAction::GAME_CAST_SPELL_2) {
-        Logger::FormatMsg("Attempting to cast spell 2");
         switch(m_vecAbilities[1].eTargetType) {
             case EAbilityTargetType::UNIT:
-                Logger::FormatMsg("Unit targeted");
                 if (idUnitUnderCursor != UNIT_ID_NONE) {
                     Logger::FormatMsg("At unit %lld", idUnitUnderCursor);
                     CastTargetCommandPacket cmd = CastTargetCommandPacket();
@@ -1253,7 +1248,6 @@ void Game::Action(EInputAction eAction) {
                 }
                 break;
             default:
-                Logger::FormatMsg("Point targeted");
                 float x, y;
                 TestIntersect(renderer, m_mousePos[0], m_mousePos[1], &x, &y);
                 
@@ -1267,10 +1261,8 @@ void Game::Action(EInputAction eAction) {
         }
     }
     if(eAction == EInputAction::GAME_CAST_SPELL_3) {
-        Logger::FormatMsg("Attempting to cast spell 3");
         switch(m_vecAbilities[2].eTargetType) {
             case EAbilityTargetType::UNIT:
-                Logger::FormatMsg("Unit targeted");
                 if (idUnitUnderCursor != UNIT_ID_NONE) {
                     Logger::FormatMsg("At unit %lld", idUnitUnderCursor);
                     CastTargetCommandPacket cmd = CastTargetCommandPacket();
@@ -1280,7 +1272,6 @@ void Game::Action(EInputAction eAction) {
                 }
                 break;
             default:
-                Logger::FormatMsg("Point targeted");
                 float x, y;
                 TestIntersect(renderer, m_mousePos[0], m_mousePos[1], &x, &y);
                 
@@ -1294,10 +1285,8 @@ void Game::Action(EInputAction eAction) {
         }
     }
     if(eAction == EInputAction::GAME_CAST_SPELL_4) {
-        Logger::FormatMsg("Attempting to cast spell 4");
         switch(m_vecAbilities[3].eTargetType) {
             case EAbilityTargetType::UNIT:
-                Logger::FormatMsg("Unit targeted");
                 if (idUnitUnderCursor != UNIT_ID_NONE) {
                     Logger::FormatMsg("At unit %lld", idUnitUnderCursor);
                     CastTargetCommandPacket cmd = CastTargetCommandPacket();
@@ -1307,7 +1296,6 @@ void Game::Action(EInputAction eAction) {
                 }
                 break;
             default:
-                Logger::FormatMsg("Point targeted");
                 float x, y;
                 TestIntersect(renderer, m_mousePos[0], m_mousePos[1], &x, &y);
                 
@@ -1323,14 +1311,16 @@ void Game::Action(EInputAction eAction) {
 
     if(eAction == EInputAction::GAME_USE_ENTITY_1) {
         InventoryComponent_t* pInv = m_gameState.GetInventory(my_unit_id_);
-        float x, y;
-        TestIntersect(renderer, m_mousePos[0], m_mousePos[1], &x, &y);
-        
-        CUseEntityPointCommand cmd = CUseEntityPointCommand();
-        cmd.idEntity = pInv->vecEntitiesInInventory.at(0);
-        cmd.x = x;
-        cmd.y = y;
-        net_manager_->SendPacket(&cmd);
+        if (pInv->vecEntitiesInInventory.size() && pInv->vecEntitiesInInventory.at(0) != UNIT_ID_NONE) {
+            float x, y;
+            TestIntersect(renderer, m_mousePos[0], m_mousePos[1], &x, &y);
+            
+            CUseEntityPointCommand cmd = CUseEntityPointCommand();
+            cmd.index = 0;
+            cmd.x = x;
+            cmd.y = y;
+            net_manager_->SendPacket(&cmd);
+        }
     }
     
     if(eAction == EInputAction::GAME_SCROLL_LEFT) {

@@ -10,39 +10,39 @@
 #include <windowsx.h>
 
 static const std::map<uint64_t, EKeyCode> g_mapKeyCode = {
-    {VK_ESCAPE, EKeyCode::ESCAPE},
-    {VK_SPACE, EKeyCode::SPACE},
-    {'a', EKeyCode::A},
-    {'b', EKeyCode::B},
-    {'c', EKeyCode::C},
-    {'d', EKeyCode::D},
-    {'e', EKeyCode::E},
-    {'f', EKeyCode::F},
-    {'g', EKeyCode::G},
-    {'h', EKeyCode::H},
-    {'i', EKeyCode::I},
-    {'j', EKeyCode::J},
-    {'k', EKeyCode::K},
-    {'l', EKeyCode::L},
-    {'m', EKeyCode::M},
-    {'n', EKeyCode::N},
-    {'o', EKeyCode::O},
-    {'p', EKeyCode::P},
-    {'q', EKeyCode::Q},
-    {'r', EKeyCode::R},
-    {'s', EKeyCode::S},
-    {'t', EKeyCode::T},
-    {'y', EKeyCode::U},
-    {'v', EKeyCode::V},
-    {'w', EKeyCode::W},
-    {'x', EKeyCode::X},
-    {'y', EKeyCode::Y},
-    {'z', EKeyCode::Z},
-    {VK_LEFT, EKeyCode::LEFT_ARROW},
-    {VK_RIGHT, EKeyCode::RIGHT_ARROW},
-    {VK_UP, EKeyCode::UP_ARROW},
-    {VK_DOWN, EKeyCode::DOWN_ARROW},
-    {'1', EKeyCode::NUM1}
+    {0x0001, EKeyCode::ESCAPE},
+    {0x0039, EKeyCode::SPACE},
+    {0x001E, EKeyCode::A},
+    {0x0030, EKeyCode::B},
+    {0x002E, EKeyCode::C},
+    {0x0020, EKeyCode::D},
+    {0x0012, EKeyCode::E},
+    {0x0021, EKeyCode::F},
+    {0x0022, EKeyCode::G},
+    {0x0023, EKeyCode::H},
+    {0x0017, EKeyCode::I},
+    {0x0024, EKeyCode::J},
+    {0x0025, EKeyCode::K},
+    {0x0026, EKeyCode::L},
+    {0x0032, EKeyCode::M},
+    {0x0031, EKeyCode::N},
+    {0x0018, EKeyCode::O},
+    {0x0019, EKeyCode::P},
+    {0x0010, EKeyCode::Q},
+    {0x0013, EKeyCode::R},
+    {0x001F, EKeyCode::S},
+    {0x0014, EKeyCode::T},
+    {0x0016, EKeyCode::U},
+    {0x002F, EKeyCode::V},
+    {0x0011, EKeyCode::W},
+    {0x002D, EKeyCode::X},
+    {0x0015, EKeyCode::Y},
+    {0x002C, EKeyCode::Z},
+    {0xE04B, EKeyCode::LEFT_ARROW},
+    {0xE04D, EKeyCode::RIGHT_ARROW},
+    {0xE048, EKeyCode::UP_ARROW},
+    {0xE050, EKeyCode::DOWN_ARROW},
+    {0x0002, EKeyCode::NUM1}
 };
 
 Window* Window::Create(int res_x, int res_y, WindowMode mode) {
@@ -219,27 +219,22 @@ LRESULT CALLBACK CWindowWin32::WndProc(HWND hwnd, UINT msg, WPARAM wParam, LPARA
         break;
     }
     case WM_KEYDOWN: {
-        WORD ascii = 0;
         BYTE keyboardState[256];
         if (GetKeyboardState(keyboardState)) {
             const int keyboardScanCode = (lParam >> 16) & 0x00ff;
-            ToAscii(static_cast<UINT>(wParam), keyboardScanCode, keyboardState, &ascii, 0);
-            
-            if(g_mapKeyCode.contains(ascii)) {
-                e_keyPressed(g_mapKeyCode.at(ascii));
+            Logger::FormatMsg("PRESSED %d", keyboardScanCode);
+            if(g_mapKeyCode.contains(keyboardScanCode)) {
+                e_keyPressed(g_mapKeyCode.at(keyboardScanCode));
             }
         }
         break;
     }
     case WM_KEYUP: {
-        WORD ascii = 0;
         BYTE keyboardState[256];
         if (GetKeyboardState(keyboardState)) {
             const int keyboardScanCode = (lParam >> 16) & 0x00ff;
-            ToAscii(static_cast<UINT>(wParam), keyboardScanCode, keyboardState, &ascii, 0);
-
-            if(g_mapKeyCode.contains(ascii)) {
-                e_keyReleased(g_mapKeyCode.at(ascii));
+            if(g_mapKeyCode.contains(keyboardScanCode)) {
+                e_keyReleased(g_mapKeyCode.at(keyboardScanCode));
             }
         }
         break;

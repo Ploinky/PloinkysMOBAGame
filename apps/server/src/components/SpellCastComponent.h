@@ -24,10 +24,9 @@ typedef struct SpellSlot_s {
 } SpellSlot_t;
 
 typedef struct ActiveCast_s {
-	int nIndex = -1;
 	ESpellCastState eState = ESpellCastState::IDLE;
 	float fTimeInState = 0.0f;
-	CSpellCastContext* spellCtx = nullptr;
+	SpellCastContext_t spellCtx;
 } ActiveCast_t;
 
 typedef struct SpellCastComponent_t {

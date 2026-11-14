@@ -20,8 +20,6 @@ add_executable(server
 	
 	src/events/damage-event.cpp
 	src/events/heal-event.cpp
-	src/events/spell-cast-event.cpp
-	src/events/spell-cast-start-event.cpp
 
 	src/game/wave-manager.cpp
 	src/game/server-game-state.cpp

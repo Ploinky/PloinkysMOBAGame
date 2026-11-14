@@ -7,9 +7,9 @@
 
 class CSpellCastEvent : public IGameEvent {
 public:
-    CSpellCastEvent(CSpellCastContext* spellCtx);
+    CSpellCastEvent(SpellCastContext_t spellCtx) : m_spellCtx(spellCtx) {};
 
     virtual std::type_index GetType() const override { return typeid(CSpellCastEvent); };
 
-    CSpellCastContext* m_spellCtx;
+    SpellCastContext_t m_spellCtx;
 };

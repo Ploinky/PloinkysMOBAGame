@@ -140,8 +140,8 @@ void CNetworkSystem::SyncGameState(CServerGameState* pGameState) {
 
 void CNetworkSystem::OnSpellCastStart(CServerGameState* pGameState, const CSpellCastStartEvent& evt) {
     SpellCastStartPacket pck = SpellCastStartPacket();
-    pck.unit = evt.pCtx->idCaster;
-    pck.idTarget = evt.pCtx->idTarget;
+    pck.unit = evt.ctx.idCaster;
+    pck.idTarget = evt.ctx.idTarget;
     m_pNetworkManager->SendToAllClients(pck);
 }
 

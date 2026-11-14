@@ -4,8 +4,8 @@
 void CUseEntityPointCommand::Read(std::vector<uint8_t>* data) {
 	int offset = sizeof(packet_header_t);
 
-	memcpy(&idEntity, data->data() + offset, sizeof(idEntity));
-	offset += sizeof(idEntity);
+	memcpy(&index, data->data() + offset, sizeof(index));
+	offset += sizeof(index);
 
 	memcpy(&x, data->data() + offset, sizeof(x));
 	offset += sizeof(x);
@@ -16,7 +16,7 @@ void CUseEntityPointCommand::Read(std::vector<uint8_t>* data) {
 void CUseEntityPointCommand::Write(std::vector<uint8_t>* data) const {
 	packet_header_t header{};
 	header.type = type;
-	header.size = sizeof(packet_header_t) + sizeof(idEntity) + sizeof(x) + sizeof(y);
+	header.size = sizeof(packet_header_t) + sizeof(index) + sizeof(x) + sizeof(y);
 
 	size_t offset = data->size();
 	data->resize(data->size() + header.size);
@@ -25,8 +25,8 @@ void CUseEntityPointCommand::Write(std::vector<uint8_t>* data) const {
 	memcpy(data->data() + offset, &header, sizeof(header));
 	offset += sizeof(header);
 
-	memcpy(data->data() + offset, &idEntity, sizeof(idEntity));
-	offset += sizeof(idEntity);
+	memcpy(data->data() + offset, &index, sizeof(index));
+	offset += sizeof(index);
 
 	memcpy(data->data() + offset, &x, sizeof(x));
 	offset += sizeof(x);

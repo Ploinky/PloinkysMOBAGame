@@ -19,9 +19,9 @@ public:
     REGISTER_EVENT_HANDLER(CSpellSystem, CRespawnEvent, OnRespawn)
 
 private:
-    void TryCastSpell(CServerGameState* pGameState, CSpellCastContext* pSpellContext);
+    void TryCastSpell(CServerGameState* pGameState, SpellCastContext_t spellContext);
 
-    void SpellHit(CServerGameState* pGameState, CSpellCastContext* pCtx);
-    
-    void SpellPointHit(CServerGameState* pGameState, SpellCastContext_t context);
+    void SpellHit(CServerGameState* pGameState, SpellCastContext_t ctx);
+
+    void UseSpellResources(CServerGameState* pGameState, SpellCastContext_t ctx);
 };

@@ -46,17 +46,18 @@ void CInventorySystem::OnUseEntityAttempt(CServerGameState* pGameState, const CU
         return;
     }
 
-    UseableComponent_t* pUseable = pGameState->GetUseable(evt.idEntity);
+    UnitId idUseable = pInventory->vecEntitiesInInventory.at(evt.index);
+    UseableComponent_t* pUseable = pGameState->GetUseable(idUseable);
 
     if(pUseable == nullptr) {
-        Logger::FormatErr("Invalid pick up event: unit <%d> is not useable", evt.idEntity);
+        Logger::FormatErr("Invalid pick up event: unit <%d> is not useable", idUseable);
         return;
     }
 
     // TODO check if it's even there?
     CUseEntityEvent useEvent = CUseEntityEvent();
     useEvent.idUser = evt.idUser;
-    useEvent.idEntity = evt.idEntity;
+    useEvent.idEntity = idUseable;
     useEvent.x = evt.x;
     useEvent.y = evt.y;
     pGameState->EmitEvent(useEvent);

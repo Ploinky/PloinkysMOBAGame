@@ -187,8 +187,8 @@ void CNavigationSystem::RemoveBlocker(CServerGameState* pGameState, UnitId id) {
 }
 
 void CNavigationSystem::OnSpellCastStart(CServerGameState* pGameState, const CSpellCastStartEvent& evt) {
-    NavigationComponent_t* pNavComp = pGameState->GetNavigation(evt.pCtx->idCaster);
-    TransformComponent_t* pTransformComp = pGameState->GetTransform(evt.pCtx->idCaster);
+    NavigationComponent_t* pNavComp = pGameState->GetNavigation(evt.ctx.idCaster);
+    TransformComponent_t* pTransformComp = pGameState->GetTransform(evt.ctx.idCaster);
 
     if(pNavComp == nullptr) {
         return;
@@ -196,9 +196,9 @@ void CNavigationSystem::OnSpellCastStart(CServerGameState* pGameState, const CSp
     
     pNavComp->eStatus = ENavigationStatus::IDLE;
     pNavComp->vec3Destination = Vector3::ZERO;
-    AddBlocker(pGameState, evt.pCtx->idCaster);
-    if(MovementComponent_t* pMovement = pGameState->GetMovement(evt.pCtx->idCaster)) {
-        if(TransformComponent_t* pTransform = pGameState->GetTransform(evt.pCtx->idCaster)) {
+    AddBlocker(pGameState, evt.ctx.idCaster);
+    if(MovementComponent_t* pMovement = pGameState->GetMovement(evt.ctx.idCaster)) {
+        if(TransformComponent_t* pTransform = pGameState->GetTransform(evt.ctx.idCaster)) {
             pMovement->vec3Target = pTransform->GetPosition();
         }
     }

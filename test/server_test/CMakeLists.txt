@@ -15,8 +15,6 @@ add_executable(server_test
     ${CMAKE_SOURCE_DIR}/apps/server/src/systems/trigger-system.cpp
     ${CMAKE_SOURCE_DIR}/apps/server/src/events/damage-event.cpp
     ${CMAKE_SOURCE_DIR}/apps/server/src/events/heal-event.cpp
-    ${CMAKE_SOURCE_DIR}/apps/server/src/events/spell-cast-event.cpp
-    ${CMAKE_SOURCE_DIR}/apps/server/src/events/spell-cast-start-event.cpp
     ${CMAKE_SOURCE_DIR}/apps/server/src/components/SpellCastComponent.cpp
     ${CMAKE_SOURCE_DIR}/apps/server/src/components/TransformComponent.cpp
     ${CMAKE_SOURCE_DIR}/apps/server/src/game/server-game-state.cpp

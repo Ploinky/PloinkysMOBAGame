@@ -267,7 +267,7 @@ void Client::OnMessageReceived(PlayerID playerId, std::vector<uint8_t>* data) {
         LobbyPlayer* pPlayer = players_.at(playerId);
         CUseEntityAttemptEvent evt = CUseEntityAttemptEvent();
         evt.idUser = pPlayer->unit;
-        evt.idEntity = useCommand.idEntity;
+        evt.index = useCommand.index;
         evt.x = useCommand.x;
         evt.y = useCommand.y;
         m_game.Input(evt);
