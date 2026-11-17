@@ -262,3 +262,9 @@ void CNetworkSystem::OnRoundReset(CServerGameState* pGameState, const CRoundRese
     CRoundResetPacket pck = CRoundResetPacket();
     m_pNetworkManager->SendToAllClients(pck);
 }
+
+void CNetworkSystem::OnItemRemoved(CServerGameState* pGameState, const CItemRemovedEvent& evt) {
+    CRemoveItemPacket pck = CRemoveItemPacket(evt.idUnit, evt.nIndex);
+    m_pNetworkManager->SendToAllClients(pck);
+
+}

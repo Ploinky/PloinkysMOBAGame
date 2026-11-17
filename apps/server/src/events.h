@@ -10,6 +10,8 @@
 #include "events/despawn-event.h"
 #include "events/entity-idle-event.h"
 #include "events/heal-event.h"
+#include "events/item-removed-event.h"
+#include "events/item-used-event.h"
 #include "events/move-attempt-event.h"
 #include "events/move-event.h"
 #include "events/move-intention-event.h"

@@ -49,6 +49,8 @@ enum class PacketType : uint64_t {
 	PCK_SPELL_CAST_START,
 	PCK_SPELL_HIT,
 
+	PCK_REMOVE_ITEM,
+
 	PCK_UNIT_DEATH,
 	PCK_UNIT_RESPAWN,
 

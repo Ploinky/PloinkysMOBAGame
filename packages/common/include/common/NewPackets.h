@@ -27,6 +27,7 @@
 #include "packets/pick-up-entity-command.h"
 #include "packets/picked-up-entity-packet.h"
 #include "packets/PlayParticlePacket.h"
+#include "packets/remove-item-packet.h"
 #include "packets/round-end-packet.h"
 #include "packets/round-reset-packet.h"
 #include "packets/ServerInfoPacket.h"

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "common/game/game-system.h"
+#include "events.h"
 
 class CPickUpAttemptEvent;
 class CUseEntityAttemptEvent;
@@ -15,4 +16,5 @@ public:
 
     REGISTER_EVENT_HANDLER(CInventorySystem, CPickUpAttemptEvent, OnPickUpEntityAttempt);
     REGISTER_EVENT_HANDLER(CInventorySystem, CUseEntityAttemptEvent, OnUseEntityAttempt);
+    REGISTER_EVENT_HANDLER(CInventorySystem, CItemUsedEvent, OnItemUsed);
 };

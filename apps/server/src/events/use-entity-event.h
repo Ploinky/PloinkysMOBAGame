@@ -9,7 +9,7 @@ public:
     virtual std::type_index GetType() const override { return typeid(CUseEntityEvent); };
 
     UnitId idUser;
-    UnitId idEntity;
+    int nIndex;
     float x;
     float y;
 };

@@ -237,6 +237,10 @@ void CSpellSystem::UseSpellResources(CServerGameState* pGameState, SpellCastCont
         pSpellComp->vecSpellSlots[ctx.source.nIndex].fCooldownRemaining = ctx.abilityData.fCooldown;
         pGameState->EmitEvent(CCooldownStartedEvent(ctx.idCaster, ctx.source.nIndex, ctx.abilityData.fCooldown));
     }
+
+    if (ctx.source.eType == ESpellSourceType::ITEM) {
+        pGameState->EmitEvent(CItemUsedEvent(ctx));
+    }
 }
 
 void CSpellSystem::OnAttackIntention(CServerGameState* pGameState, const CAttackIntentionEvent& evt) {
@@ -261,7 +265,20 @@ void CSpellSystem::OnDeath(CServerGameState* pGameState, const CDeathEvent& evt)
 }
 
 void CSpellSystem::OnUseEntity(CServerGameState* pGameState, const CUseEntityEvent& evt) {
-    UseableComponent_t* pUseable = pGameState->GetUseable(evt.idEntity);
+    InventoryComponent_t* pInventory = pGameState->GetInventory(evt.idUser);
+
+    if (pInventory == nullptr) {
+        Logger::FormatErr("Unit %d attempting to use item - has no inventory", evt.idUser);
+        return;
+    }
+
+    if (pInventory->vecEntitiesInInventory.size() <= evt.nIndex) {
+        Logger::FormatErr("Unit %d attempting to use item - has no inventory", evt.idUser);
+        return;
+    }
+
+    UnitId idEntity = pInventory->vecEntitiesInInventory.at(evt.nIndex);
+    UseableComponent_t* pUseable = pGameState->GetUseable(idEntity);
 
     SpellCastContext_t context {
         .idCaster = evt.idUser,
@@ -269,7 +286,7 @@ void CSpellSystem::OnUseEntity(CServerGameState* pGameState, const CUseEntityEve
         .abilityData = pUseable->abilityData
     };
     context.source.eType = ESpellSourceType::ITEM;
-    context.source.nIndex = evt.idEntity;
+    context.source.nIndex = evt.nIndex;
 
     TryCastSpell(pGameState, context);
 }

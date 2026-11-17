@@ -28,6 +28,7 @@ public:
     REGISTER_EVENT_HANDLER(CNetworkSystem, CTeamWinEvent, OnTeamWin);
     REGISTER_EVENT_HANDLER(CNetworkSystem, CRoundEndEvent, OnRoundEnd);
     REGISTER_EVENT_HANDLER(CNetworkSystem, CRoundResetEvent, OnRoundReset);
+    REGISTER_EVENT_HANDLER(CNetworkSystem, CItemRemovedEvent, OnItemRemoved);
 
 private:
     ServerNetworkManager* m_pNetworkManager;

@@ -63,6 +63,7 @@ Game::Game(ClientNetworkManager* server, IClientStateHandler* handler, int width
     packet_manager.RegisterHandler(PacketType::PCK_UNIT_DEATH, addToPacket);
     packet_manager.RegisterHandler(PacketType::PCK_UNIT_RESPAWN, addToPacket);
     packet_manager.RegisterHandler(PacketType::PCK_PICKED_UP_ENTITY, addToPacket);
+    packet_manager.RegisterHandler(PacketType::PCK_REMOVE_ITEM, addToPacket);
 
     // Let the network manager know about our new packet handler
     net_manager_->Initialize(&packet_manager);
@@ -515,6 +516,20 @@ void Game::RenderGameUI(CRenderer* renderer) {
             renderer->RenderPartialCover(x + 1, y + 1, 48, 48, cd_remaining);
         }
         renderer->RenderText(x, y, 50, 50, "R");
+
+        if (InventoryComponent_t* pInventory = m_gameState.GetInventory(my_unit_id_)) {
+            int bx = 10;
+            int by = windowHeight_ - 110;
+            for (int i = 0; i < 6; i++) {
+                int col = i % 3;
+                int row = i / 3;
+                if (pInventory->vecEntitiesInInventory.size() > i && pInventory->vecEntitiesInInventory.at(i) != INVALID_HANDLE) {
+                    renderer->DrawImage(bx + (col * 50), by + (row * 50), 50, 50, m_hGenericIcon);
+                } else {
+                    renderer->FillRect(bx + (col * 50), by + (row * 50), 50, 50, black); 
+                }
+            }
+        }
     }
 
     float hp = static_cast<float>(M_PI / 180.0);
@@ -1122,6 +1137,19 @@ void Game::SimulateTick(game_tick_t& tick, double diff) {
 
             pInv->vecEntitiesInInventory.push_back(pck.idPickedUpUnit);
             DespawnUnit(pck.idPickedUpUnit);
+            continue;
+        }
+
+        if (header.type == PacketType::PCK_REMOVE_ITEM) {
+            CRemoveItemPacket pck;
+            pck.Read(&vecData);
+
+            InventoryComponent_t* pInv = m_gameState.GetInventory(pck.idUnit);
+
+            if (pInv != nullptr) {
+                pInv->vecEntitiesInInventory.erase(pInv->vecEntitiesInInventory.begin() + pck.nIndex);
+            }
+
             continue;
         }
 
