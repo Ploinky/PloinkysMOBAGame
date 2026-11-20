@@ -13,9 +13,11 @@
         cast_time="200"
         cast_point="100"
         cooldown="5000"
+        relation="self ally"
     />
 
     <on_impact>
         <heal amount="10, 20, 30, 40" target="target_entity" />
+        <effect id="restore_target_hit" />
     </on_impact>
 </ability>

@@ -135,3 +135,30 @@ void CMovementSystem::OnStop(CServerGameState* pGameState, const CStopEvent& evt
         }
     }
 }
+
+void CMovementSystem::OnSpellCastStart(CServerGameState* pGameState, const CSpellCastStartEvent& evt) {
+    TransformComponent_t* pTransform = pGameState->GetTransform(evt.ctx.idCaster);
+    if(!pTransform) {
+        return;
+    }
+
+    if (evt.ctx.abilityData.eTargetType == EAbilityTargetType::UNIT) {
+        if (TransformComponent_t* pOtherTransform = pGameState->GetTransform(evt.ctx.idTarget)) {
+            pTransform->SetRotation(
+                Vector3(
+                    0,
+                    CalculateAngle(Vector2(pTransform->GetPosition().x, pTransform->GetPosition().z), Vector2(pOtherTransform->GetPosition().x, pOtherTransform->GetPosition().z)),
+                    0
+                )
+            );
+        }
+    } else {
+        pTransform->SetRotation(
+            Vector3(
+                0,
+                CalculateAngle(Vector2(pTransform->GetPosition().x, pTransform->GetPosition().z), evt.ctx.vec2Target),
+                0
+            )
+        );
+    }
+}

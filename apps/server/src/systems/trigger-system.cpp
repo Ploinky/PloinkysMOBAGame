@@ -4,7 +4,7 @@
 #include "common/PMG_Common.h"
 
 void CTriggerSystem::Update(CServerGameState* pGameState, float fDelta) {
-    float currTime = pGameState->CurrentTick * (1000.0f / 60.0f);
+    float currTime = pGameState->CurrentTick * (TICKRATE);
     for(CTrigger& trigger : pGameState->VecTriggers) {
         for(CSpawnUnitTrigger& spawnUnitTrigger : trigger.vecSpawnUnitTriggers) {
             if(spawnUnitTrigger.nLastTime == -1 && currTime >= spawnUnitTrigger.nTime) {

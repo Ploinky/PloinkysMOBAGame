@@ -14,10 +14,6 @@ CNetworkSystem::~CNetworkSystem() {
 }
 
 void CNetworkSystem::SyncGameState(CServerGameState* pGameState) {
-    GameTickPacket tickPck{};
-    tickPck.tick = pGameState->CurrentTick;
-    m_pNetworkManager->SendToAllClients(tickPck);
-
     for(auto& [id, networkComp] : pGameState->GetAllNetwork()) {
         if(!networkComp.IsSpawnSynced()) {
             SpawnPacket spawn;
@@ -47,6 +43,16 @@ void CNetworkSystem::SyncGameState(CServerGameState* pGameState) {
             pck.unit = id;
             m_pNetworkManager->SendToAllClients(pck);
         }
+        if(TransformComponent_t* pTransform = pGameState->GetTransform(id)) {
+            UnitMovePacket pck = UnitMovePacket();
+            pck.x = pTransform->GetPosition().x;
+            pck.y = pTransform->GetPosition().y;
+            pck.z = pTransform->GetPosition().z;
+            pck.r = pTransform->GetRotation().y;
+            pck.unit = id;
+            m_pNetworkManager->SendToAllClients(pck);
+        }
+
 
         if(SpellCastComponent_t* pSpellCast = pGameState->GetSpellCast(id)) {
         }
@@ -179,16 +185,6 @@ void CNetworkSystem::OnDeath(CServerGameState* pGameState, const CDeathEvent& ev
 void CNetworkSystem::OnRespawn(CServerGameState* pGameState, const CRespawnEvent& evt) {
     CUnitRespawnPacket pck = CUnitRespawnPacket();
     pck.idUnit = evt.idTarget;
-    m_pNetworkManager->SendToAllClients(pck);
-}
-
-void CNetworkSystem::OnMove(CServerGameState* pGameState, const CMoveEvent& evt) {
-    UnitMovePacket pck = UnitMovePacket();
-    pck.unit = evt.idUnit;
-    pck.x = evt.vec3Position.x;
-    pck.y = evt.vec3Position.y;
-    pck.z = evt.vec3Position.z;
-    pck.r = evt.fRotation;
     m_pNetworkManager->SendToAllClients(pck);
 }
 

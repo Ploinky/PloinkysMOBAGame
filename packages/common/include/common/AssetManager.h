@@ -4,15 +4,16 @@
 #include <paklib/pak-file.h>
 #include <list>
 
-#include <common/vendor/pugixml.hpp>
-#include <common/data/game-data.h>
+#include "vendor/pugixml.hpp"
+#include "data/game-data.h"
+#include "AssetMount.h"
 
 class AssetManager {
 public:
 	AssetManager();
 	~AssetManager();
 
-	std::vector<paklib::PakFile*> files;
+	std::vector<IAssetMount*> files;
 
 	void LoadPakFile(std::string fileName);
 

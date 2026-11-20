@@ -55,11 +55,6 @@ void CSpellSystem::Update(CServerGameState* pGameState, float fDelta) {
                     activeCast.eState = ESpellCastState::CASTING;
                     activeCast.fTimeInState = 0.0f;
                     pGameState->EmitEvent(CSpellCastStartEvent(activeCast.spellCtx));
-                    pGameState->EmitEvent(CMoveEvent(
-                        activeCast.spellCtx.idCaster,
-                        pCasterTransform->GetPosition(),
-                        CalculateAngle(Vector2(pCasterTransform->GetPosition().x, pCasterTransform->GetPosition().z), activeCast.spellCtx.vec2Target)
-                    ));
 
                     break;
                 }
@@ -210,6 +205,11 @@ void CSpellSystem::TryCastSpell(CServerGameState* pGameState, SpellCastContext_t
         }
     }
 
+    if (!CheckTargetFilters(pGameState, spellCtx)) {
+        Logger::FormatErr("Invalid target");
+        return;
+    }
+
     // TODO stop movement
 
     pGameState->GetNavigation(spellCtx.idCaster)->eStatus = ENavigationStatus::IDLE;
@@ -229,6 +229,48 @@ void CSpellSystem::TryCastSpell(CServerGameState* pGameState, SpellCastContext_t
     pCastComponent->optCurrentCast.emplace(cast);
 }
 
+bool CSpellSystem::CheckTargetFilters(CServerGameState* pGameState, SpellCastContext_t ctx) {
+    bool bAllowed = false;
+
+    if (ctx.abilityData.eTargetRelations.size()) {
+        TeamComponent_t* pTargetTeam = pGameState->GetTeam(ctx.idTarget);
+        TeamComponent_t* pSelfTeam = pGameState->GetTeam(ctx.idCaster);
+
+        if (!pTargetTeam || !pSelfTeam) {
+            return false;
+        }
+
+        for (EAbilityTargetRelation relation : ctx.abilityData.eTargetRelations) {
+            switch (relation) {
+                case EAbilityTargetRelation::ALLY:
+                    if (pTargetTeam->eTeam == pSelfTeam->eTeam) {
+                        bAllowed = true;
+                    }
+                    break;
+                case EAbilityTargetRelation::SELF:
+                    if (ctx.idCaster == ctx.idTarget) {
+                        bAllowed = true;
+                    }
+                    break;
+                case EAbilityTargetRelation::ENEMY:
+                    if (pTargetTeam->eTeam != pSelfTeam->eTeam) {
+                        bAllowed = true;
+                    }
+                    break;
+                case EAbilityTargetRelation::NEUTRAL:
+                    if (pTargetTeam->eTeam == Team::NEUTRAL) {
+                        bAllowed = true;
+                    }
+                    break;
+                default:
+                    Logger::FormatMsg("Invalid target relation");
+                    break;
+            }
+        }
+    }
+
+    return bAllowed;
+}
 
 void CSpellSystem::UseSpellResources(CServerGameState* pGameState, SpellCastContext_t ctx) {
     SpellCastComponent_t* pSpellComp = pGameState->GetSpellCast(ctx.idCaster);

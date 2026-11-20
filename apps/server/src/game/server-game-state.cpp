@@ -116,6 +116,7 @@ UnitId CServerGameState::SpawnUnit(const CGameData& gameData, std::string strId,
     if (entityData.optMissileData.has_value()) {
         MissileComponent_t* pMissile = AddMissile(id);
         pMissile->vec3Target = entityData.optMissileData.value().vec3Target;
+        pMissile->nMaxDistance = entityData.optMissileData.value().nMaxDistance;
     }
 
     return id;

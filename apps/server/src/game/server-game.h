@@ -6,11 +6,6 @@
 #include "server-game-state.h"
 #include "../systems/systems.h"
 
-// Tickrate of the server in ms per tick
-// Lower values require a faster server and connection
-// Higher values lead to lag...
-#define TICKRATE 1000.0f/60.0f
-
 class CServerGame {
 public:
     void Start(CGameData gameData, NavMesh* pNavMesh);

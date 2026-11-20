@@ -1,56 +1,49 @@
-#include "AssetManager.h"
-#include "util.h"
+#include <common/AssetManager.h>
+#include <common/util.h>
 #include <fstream>
 #include <iostream>
 #include <exception>
 #include <memory.h>
 #include <cstdint>
-#include "logger.h"
+#include <common/logger.h>
 #include <filesystem>
-#include "PMG_Common.h"
+#include <common/PMG_Common.h>
 
 
 AssetManager::AssetManager() {
+#ifdef _DEBUG
+    files.push_back(new CAssetMountFileSystem("."));
+#endif
 }
 
 AssetManager::~AssetManager() {
-	for (paklib::PakFile* pakFile : files) {
-		delete pakFile;
+	for (IAssetMount* pMount : files) {
+		delete pMount;
 	}
 }
 
 void AssetManager::LoadPakFile(std::string fileName) {
-	files.push_back(paklib::PakFile::Load(fileName));
+    paklib::PakFile* pFile = paklib::PakFile::Load(fileName);
+
+    if (pFile == nullptr) {
+        Logger::FormatMsg("Failed to load PAK %s", fileName.c_str());
+        return;
+    }
+    IAssetMount* pNewMount = new CAssetMountPak(pFile);
+    files.push_back(pNewMount);
 }
 
 std::vector<uint8_t> AssetManager::LoadFile(std::string fileName) {
-#ifdef _DEBUG
-	std::ifstream inputFile(fileName, std::ios_base::binary);
+    std::vector<uint8_t> data;
+    for (IAssetMount* pMount : files) {
+        data = pMount->LoadFile(fileName);
 
-    inputFile.seekg(0, std::ios_base::end);
-    auto length = inputFile.tellg();
-    inputFile.seekg(0, std::ios_base::beg);
-
-    if(length == -1) {
-        return {};
+        if (data.size() > 0) {
+            return data;
+        }
     }
 
-    // Make a buffer of the exact size of the file and read the data into it.
-    std::vector<uint8_t> buffer(length);
-    inputFile.read(reinterpret_cast<char*>(buffer.data()), length);
-
-    inputFile.close();
-    return buffer;
-#else
-	// check if any of our paks have the file
-	for (paklib::PakFile* pakFile : files) {
-		if (pakFile->HasFile(fileName)) {
-			return pakFile->GetFileData(fileName);
-		}
-	}
-#endif
-	Logger::FormatErr("Failed to load asset <%s>", fileName.c_str());
-	return {};
+    return {};
 }
 
 std::list<std::string> AssetManager::LoadPlainFile(std::string fileName) {
@@ -82,29 +75,16 @@ std::list<std::string> AssetManager::LoadPlainFile(std::string fileName) {
 
 
 std::vector<std::string> AssetManager::GetFileNamesByExtension(const std::string strPathToSearch, const std::string strFileEnding) {
-    std::vector<std::string> vecFileNames;
+    std::vector<std::string> vecFiles;
+    for (IAssetMount* pMount : files) {
+        vecFiles = pMount->GetFileNamesByExtension(strPathToSearch, strFileEnding);
 
-    Logger::FormatMsg("Searching %s for content", strPathToSearch.c_str());
-    for(std::filesystem::directory_entry entry : std::filesystem::directory_iterator(strPathToSearch)) {
-        Logger::FormatMsg("\tFound inside %s: %s", strPathToSearch.c_str(), entry.path().string().c_str());
-        if(entry.is_directory()) {
-            Logger::FormatMsg("\t\t%s is a directory", entry.path().string().c_str());
-            std::vector<std::string> vecFoundInDir = GetFileNamesByExtension(entry.path().string(), strFileEnding);
-            if(!vecFoundInDir.empty()) {
-                Logger::FormatMsg("\tfound %d", vecFoundInDir.size());
-                vecFileNames.insert(vecFileNames.end(), vecFoundInDir.begin(), vecFoundInDir.end());
-            }
-        }
-
-        if(entry.is_regular_file() && !entry.path().extension().string().compare(strFileEnding)) {
-            Logger::FormatMsg("\t\t%s is a file", entry.path().string().c_str());
-            std::string strPathToPush = std::regex_replace(entry.path().string(), std::regex("\\\\"), "/");
-            Logger::FormatMsg("\tpushing %s", strPathToPush.c_str());
-            vecFileNames.push_back(strPathToPush);
+        if (vecFiles.size() > 0) {
+            return vecFiles;
         }
     }
 
-    return vecFileNames;
+    return {};
 }
 
 CAbilityData AssetManager::LoadAbility(pugi::xml_node& abilityDataNode) {
@@ -130,6 +110,23 @@ CAbilityData AssetManager::LoadAbility(pugi::xml_node& abilityDataNode) {
     } else {
         Logger::FormatErr("Failed to load ability %s: invalid targeting type", targetingType);
         return {};
+    }
+
+    std::string strTargetingRelations = targetInfoNode.attribute("relation").as_string();
+    if (!strTargetingRelations.empty()) {
+        std::istringstream stringStream(strTargetingRelations);
+        std::string relation;
+        while(std::getline(stringStream, relation, ' ')) {
+            if (relation == "self") {
+                abilityData.eTargetRelations.push_back(EAbilityTargetRelation::SELF);
+            } else if (relation == "ally") {
+                abilityData.eTargetRelations.push_back(EAbilityTargetRelation::ALLY);
+            } else if (relation == "enemy") {
+                abilityData.eTargetRelations.push_back(EAbilityTargetRelation::ENEMY);
+            } else if (relation == "neutral") {
+                abilityData.eTargetRelations.push_back(EAbilityTargetRelation::NEUTRAL);
+            }
+        }
     }
 
     abilityData.fCastRange = targetInfoNode.attribute("cast_range").as_int();
@@ -320,6 +317,7 @@ CCharacterData AssetManager::LoadCharacter(pugi::xml_node& charDataNode) {
 
     if (pugi::xml_node missileNode = charDataNode.child("missile")) {
         CMissileData missileData = CMissileData();
+        missileData.nMaxDistance = missileNode.attribute("max_distance").as_int();
         charData.optMissileData.emplace(missileData);
     }
 

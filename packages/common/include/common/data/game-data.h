@@ -13,6 +13,13 @@ enum class EAbilityTargetType {
     POINT
 };
 
+enum class EAbilityTargetRelation {
+    SELF,
+    ALLY,
+    ENEMY,
+    NEUTRAL
+};
+
 enum class EImpactEffectAffects {
     SELF,
     TARGET_UNIT,
@@ -48,6 +55,7 @@ public:
     std::string strId;
     std::string strName;
     EAbilityTargetType eTargetType;
+    std::vector<EAbilityTargetRelation> eTargetRelations;
     float fCastRange;
     float fCastTime;
     float fCastPoint;
@@ -143,6 +151,7 @@ public:
 class CMissileData {
 public:
     Vector3 vec3Target;
+    int nMaxDistance;
 };
 
 class CCharacterData {

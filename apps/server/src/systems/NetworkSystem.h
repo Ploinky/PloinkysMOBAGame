@@ -16,7 +16,6 @@ public:
     REGISTER_EVENT_HANDLER(CNetworkSystem, CSpellHitEvent, OnSpellhit);
     REGISTER_EVENT_HANDLER(CNetworkSystem, CDeathEvent, OnDeath);
     REGISTER_EVENT_HANDLER(CNetworkSystem, CRespawnEvent, OnRespawn);
-    REGISTER_EVENT_HANDLER(CNetworkSystem, CMoveEvent, OnMove);
     REGISTER_EVENT_HANDLER(CNetworkSystem, CMoveIntentionEvent, OnMoveIntention);
     REGISTER_EVENT_HANDLER(CNetworkSystem, CCooldownStartedEvent, OnCooldownStarted);
     REGISTER_EVENT_HANDLER(CNetworkSystem, CAttackStartEvent, OnAttackStart);

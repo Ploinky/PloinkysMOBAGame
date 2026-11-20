@@ -75,7 +75,7 @@ public:
 
     void DrawMap();
 
-    void Render(CClientGameState* pGameState);
+    void Render(CClientGameState* pGameState, float frac);
 
     void Present();
     void SetFullscreen(bool bFullscreen);

@@ -1,7 +1,5 @@
 # collect paths
-get_property(dist_dir GLOBAL PROPERTY dist_dir)
-get_property(out_dir GLOBAL PROPERTY out_dir)
-set(server_out_dir ${out_dir}/server)
+set(server_out_dir ${CMAKE_BINARY_DIR}/bin/server)
 
 add_executable(server
 	src/Buff.cpp
@@ -41,6 +39,10 @@ add_executable(server
 	src/systems/trigger-system.cpp
 )
 
+
+set_target_properties(server PROPERTIES
+	RUNTIME_OUTPUT_DIRECTORY ${server_out_dir}
+)
 target_compile_definitions(server PUBLIC NOMINMAX)
 # target_precompile_headers(server PRIVATE src/platform.h)
 
@@ -52,7 +54,6 @@ target_include_directories(server PRIVATE src ${CMAKE_SOURCE_DIR}/vendor/include
 target_link_libraries(server PUBLIC common steam_api64)
 
 if(WIN32)
-	add_custom_command(TARGET server POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different $<TARGET_FILE_DIR:server>/server.exe ${server_out_dir}/server.exe)
 	add_custom_command(TARGET server POST_BUILD COMMAND ${CMAKE_COMMAND} -E copy_if_different ${CMAKE_SOURCE_DIR}/vendor/lib/steam_api64.dll ${server_out_dir}/steam_api64.dll)
 
     if(NOT EXISTS ${server_out_dir}/data)

@@ -17,3 +17,10 @@ void CClientGameState::DeleteUnit(UnitId id) {
     RemoveTransform(id);
     RemoveUseable(id);
 }
+void CClientGameState::SetNavMap(NavigationMap* pNavMap) {
+    m_pNavMap = pNavMap;
+}
+
+NavigationMap* CClientGameState::GetNavMap() const {
+    return m_pNavMap;
+}

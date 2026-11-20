@@ -29,4 +29,10 @@
 #include "AssetManager.h"
 #include "pmg_types.h"
 
+// Tickrate of the server in ms per tick
+// Lower values require a faster server and connection
+// Higher values lead to lag...
+#define TICKRATE_HZ 60
+#define TICKRATE (1000.0f/(float)TICKRATE_HZ)
+
 #endif

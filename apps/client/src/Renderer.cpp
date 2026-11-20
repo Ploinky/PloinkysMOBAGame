@@ -743,7 +743,7 @@ void CRenderer::QueueParticle(ParticleEmitter* pParticleEmitter) {
 	Submit(cmd);
 }
 
-void CRenderer::Render(CClientGameState* pGameState) {
+void CRenderer::Render(CClientGameState* pGameState, float frac) {
 	for(auto& [idUnit, rend] : pGameState->GetAllRenderable()) {
 			
 		HModel hModel = m_pAssetManager->LoadModel(rend.strRenderable);
@@ -776,7 +776,9 @@ void CRenderer::Render(CClientGameState* pGameState) {
 			cmd.uIndexCount = mesh->IndexCount;
 			
 			if(TransformComponent_t* pTransform = pGameState->GetTransform(idUnit)) {
-				cmd.vec3Position = pTransform->vec3Position;
+				float l = (pTransform->vec3Position - pTransform->vec3PrevPosition).Length();
+				float dl = l * frac;
+				cmd.vec3Position = pTransform->vec3PrevPosition + (pTransform->vec3Position - pTransform->vec3PrevPosition).ScaleToLength(dl);
 				cmd.vec3Rotation = pTransform->vec3Rotation;
 			}
 			cmd.vec3Scale = Vector3(1, 1, 1);

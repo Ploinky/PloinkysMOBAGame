@@ -202,6 +202,10 @@ void Client::Update(float dt) {
         return;
     }
 
+    GameTickPacket tickPck{};
+    tickPck.tick = m_game.GetState()->CurrentTick + 1;
+    networkManager_->SendToAllClients(tickPck);
+
     m_game.Tick();
 
     m_pNetworkSystem->SyncGameState(m_game.GetState());

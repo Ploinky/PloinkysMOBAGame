@@ -12,9 +12,7 @@
             "description": "Windows 64-bit debug build",
             "binaryDir": "_build/win64/debug",
             "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Debug",
-                "CMAKE_OUT_FOLDER": "_out/win64/debug",
-                "CMAKE_DIST_FOLDER": "_dist/win64/debug"
+                "CMAKE_BUILD_TYPE": "Debug"
             },
             "generator": "Ninja"
         },
@@ -24,9 +22,7 @@
             "description": "Windows 64-bit release build",
             "binaryDir": "_build/win64/release",
             "cacheVariables": {
-                "CMAKE_BUILD_TYPE": "Release",
-                "CMAKE_OUT_FOLDER": "_out/win64/release",
-                "CMAKE_DIST_FOLDER": "_dist/win64/release"
+                "CMAKE_BUILD_TYPE": "Release"
             },
             "generator": "Ninja"
         }

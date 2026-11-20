@@ -24,4 +24,6 @@ private:
     void SpellHit(CServerGameState* pGameState, SpellCastContext_t ctx);
 
     void UseSpellResources(CServerGameState* pGameState, SpellCastContext_t ctx);
+
+    bool CheckTargetFilters(CServerGameState* pGameState, SpellCastContext_t ctx);
 };

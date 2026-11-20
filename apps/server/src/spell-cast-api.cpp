@@ -31,6 +31,7 @@ void CSpellCastApi::SpawnEntity(UnitId idSpawner, std::string strTemplateId, Vec
 
     if (MissileComponent_t* pMissile = m_pGameState->GetMissile(idUnit)) {
         pMissile->idOwner = idSpawner;
+        vec2Destination = spawnLocation + (vec2Destination - spawnLocation).ScaleToLength(pMissile->nMaxDistance);
         pMissile->vec3Target = Vector3(vec2Destination.x, 0, vec2Destination.y);
 
         if (TeamComponent_t* pSpawnerTeam = m_pGameState->GetTeam(idSpawner)) {

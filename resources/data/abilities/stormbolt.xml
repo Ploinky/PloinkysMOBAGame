@@ -13,6 +13,7 @@
         cast_time="200"
         cast_point="100"
         cooldown="5000"
+        relation="enemy neutral"
     />
 
     <on_impact>

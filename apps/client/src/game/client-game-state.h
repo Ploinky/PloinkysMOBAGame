@@ -38,6 +38,8 @@ public:
     uint64_t CurrentTick = 0;
     UnitId CurrentUnitId = 0;
     
+    void Tick();
+
     void SetNavMap(NavigationMap* pNavMap);
     NavigationMap* GetNavMap() const;
 
@@ -53,7 +55,7 @@ public:
         {Team::TEAM_2, {{Vector2 {2000, -1000}, 180.0f}}},
     };
 
-
+    CGameData data;
 private:
     NavigationMap* m_pNavMap;
 };

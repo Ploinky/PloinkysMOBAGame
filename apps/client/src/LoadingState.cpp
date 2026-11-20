@@ -12,19 +12,19 @@ CLoadingState::CLoadingState(IClientStateHandler* pStateHandler, int iWidth, int
 
 		Logger::FormatMsg("Loading assets");
 #ifndef _DEBUG
-		m_pAssetManager->LoadPakFile("Persons/ChessPerson.pak");
-		m_pAssetManager->LoadPakFile("Buildings/Tower.pak");
-		m_pAssetManager->LoadPakFile("Persons/Minion.pak");
-		m_pAssetManager->LoadPakFile("Persons/_Generic.pak");
-		m_pAssetManager->LoadPakFile("UI/Buttons/MenuButton.pak");
-		m_pAssetManager->LoadPakFile("UI/MoveTo.pak");
-		m_pAssetManager->LoadPakFile("Maps/Map1.pak");
-		m_pAssetManager->LoadPakFile("Shaders.pak");
-		m_pAssetManager->LoadPakFile("Generic.pak");
-		m_pAssetManager->LoadPakFile("characters/stormcaller.pak");
-		m_pAssetManager->LoadPakFile("data.pak");
-		m_pAssetManager->LoadPakFile("items.pak");
-		m_pAssetManager->LoadPakFile("shared.pak");
+		m_pAssetManager->LoadPakFile("base/Persons/ChessPerson.pak");
+		m_pAssetManager->LoadPakFile("base/Buildings/Tower.pak");
+		m_pAssetManager->LoadPakFile("base/Persons/Minion.pak");
+		m_pAssetManager->LoadPakFile("base/Persons/_Generic.pak");
+		m_pAssetManager->LoadPakFile("base/UI/Buttons/MenuButton.pak");
+		m_pAssetManager->LoadPakFile("base/UI/MoveTo.pak");
+		m_pAssetManager->LoadPakFile("base/Maps/Map1.pak");
+		m_pAssetManager->LoadPakFile("base/Shaders.pak");
+		m_pAssetManager->LoadPakFile("base/Generic.pak");
+		m_pAssetManager->LoadPakFile("base/characters/stormcaller.pak");
+		m_pAssetManager->LoadPakFile("base/data.pak");
+		m_pAssetManager->LoadPakFile("base/items.pak");
+		m_pAssetManager->LoadPakFile("base/shared.pak");
 #else
 		m_pAssetManager->LoadGLBModel("map1", "assets/maps/map1/map1.glb");
 		m_pAssetManager->LoadGLBModel("football_person", "assets/Persons/chess_person/chess_person.glb");

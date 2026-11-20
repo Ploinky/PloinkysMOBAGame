@@ -121,6 +121,10 @@ namespace paklib {
 		static PakFile* UnpackFromPak(std::string pakFileName) {
 			file_data_t file = ReadBytesFromFile(pakFileName);
 
+			if (file.size < 1) {
+				return nullptr;
+			}
+
 			PakHeader header{};
 			uint64_t offset = 0;
 			memcpy(&header.Magic, file.data, 3);

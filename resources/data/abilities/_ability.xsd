@@ -3,7 +3,22 @@
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     targetNamespace="https://ploinky.de/mySchema"
     elementFormDefault="qualified"
-> 
+    xmlns:pmg="https://ploinky.de/mySchema"
+>
+
+<xs:simpleType name="relation">
+    <xs:restriction base="xs:string">
+        <xs:enumeration value="self" />
+        <xs:enumeration value="ally" />
+        <xs:enumeration value="enemy" />
+        <xs:enumeration value="neutral" />
+    </xs:restriction>
+</xs:simpleType>
+
+<xs:simpleType name="relation_list">
+    <xs:list itemType="pmg:relation" />
+</xs:simpleType>
+
 <xs:element name="ability">
     <xs:complexType>
         <xs:sequence>
@@ -14,6 +29,7 @@
                     <xs:attribute name="cast_time" type="xs:int" use="required" />
                     <xs:attribute name="cast_point" type="xs:int" use="required" />
                     <xs:attribute name="cooldown" type="xs:int" use="required" />
+                    <xs:attribute name="relation" type="pmg:relation_list" />
                 </xs:complexType>
             </xs:element>
             <xs:element name="on_impact">

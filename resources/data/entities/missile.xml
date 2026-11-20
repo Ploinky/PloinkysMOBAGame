@@ -12,5 +12,7 @@
     <network sync_movement="true" />
     <movement speed="1200" />
     <audio />
-    <missile />
+    <missile
+        max_distance="600"
+    />
 </entity>

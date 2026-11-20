@@ -54,7 +54,7 @@ void Server::Start() {
 
     bool isRunning = true;
 
-    CFrameTimer frameTimer(60);
+    CFrameTimer frameTimer(TICKRATE_HZ);
     while (isRunning) {
         if(!frameTimer.Frame()) {
             continue;
