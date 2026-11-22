@@ -1,5 +1,7 @@
 #include "missile-system.h"
 
+#include "spell-cast-api.h"
+
 CMissileSystem::CMissileSystem() {
 
 }
@@ -13,6 +15,12 @@ void CMissileSystem::Update(CServerGameState* pGameState, float fDelta) {
     }
 
     for (auto [id, missile] : pGameState->GetAllMissile()) {
+
+        SpellPayloadComponent_t* pPayload = pGameState->GetSpellPayload(id);
+        if (pPayload == nullptr) {
+            continue;
+        }
+
         MovementComponent_t* pMove = pGameState->GetMovement(id);
         TransformComponent_t* pTransform = pGameState->GetTransform(id);
         TeamComponent_t* pTeam = pGameState->GetTeam(id);
@@ -26,21 +34,15 @@ void CMissileSystem::Update(CServerGameState* pGameState, float fDelta) {
             std::vector<UnitId> unitsColliding = pGameState->GetUnitsInAra(Vector2(pTransform->GetPosition().x, pTransform->GetPosition().z), 80);
 
             for (UnitId idOther : unitsColliding) {
-                TeamComponent_t* pOtherTeam = pGameState->GetTeam(idOther);
-                if (idOther == id || pOtherTeam == nullptr) {
-                    continue;
-                }
-                if (pTeam->eTeam == pOtherTeam->eTeam) {
-                    // TODO pick targets better
-                    continue;
-                }
-
                 // TODO who gets hit first?
                 // hit a unit?
-                pGameState->EmitEvent(CDamageEvent(missile.idOwner, idOther, 1000));
-                pGameState->EmitEvent(CRemoveEvent(id));
-                // TODO dangerous code (blocking out later if blocks) and what if I can hit multiple?
-                return;
+                CSpellCastApi api(pGameState);
+                if (api.CanAffect(idOther, pPayload->ctx)) {
+                    api.ApplyHit(idOther, pPayload->ctx);
+                    pGameState->EmitEvent(CRemoveEvent(id));
+                    // TODO dangerous code (blocking out later if blocks) and what if I can hit multiple?
+                    break;
+                }
             }
         }
             

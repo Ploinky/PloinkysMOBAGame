@@ -15,5 +15,6 @@
 #include "team-component.h"
 #include "pickupable-component.h"
 #include "respawn-component.h"
+#include "SpellPayloadComponent.h"
 #include "TransformComponent.h"
 #include "useable-component.h"

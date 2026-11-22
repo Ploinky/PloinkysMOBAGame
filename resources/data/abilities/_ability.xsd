@@ -32,6 +32,11 @@
                     <xs:attribute name="relation" type="pmg:relation_list" />
                 </xs:complexType>
             </xs:element>
+            <xs:element name="missile" maxOccurs="1" minOccurs="0">
+                <xs:complexType>
+                    <xs:attribute name="id" type="xs:string" use="required" />
+                </xs:complexType>
+            </xs:element>
             <xs:element name="on_impact">
                 <xs:complexType>
                     <xs:all>

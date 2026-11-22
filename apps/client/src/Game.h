@@ -84,9 +84,6 @@ public:
     int m_camDir[2] = { 0, 0 };
     float m_camPos[3] = { 0, 800.0f, 533.0f };
 
-    int cooldowns[4] = { -1, -1 , -1 , -1 };
-    int total_cooldowns[4] = { -1, -1 , -1 , -1 };
-
     bool m_bGameHasEnded;
     Team m_eWinningTeam;
 

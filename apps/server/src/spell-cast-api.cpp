@@ -39,3 +39,65 @@ void CSpellCastApi::SpawnEntity(UnitId idSpawner, std::string strTemplateId, Vec
         }
     }
 }
+
+void CSpellCastApi::SpawnSpellMissile(SpellCastContext_t ctx) {
+    AbilityMissile_t missile = ctx.abilityData.optMissile.value();
+
+    Vector3 vec3Spawn = m_pGameState->GetTransform(ctx.idCaster)->GetPosition();
+    Vector2 vec2SpawnLocation = Vector2(vec3Spawn.x, vec3Spawn.z);
+    Vector2 vec2Destination = ctx.vec2Target;
+    UnitId idMissile = m_pGameState->SpawnUnit(*m_pGameState->m_pGameData, missile.strMissileId, vec2SpawnLocation);
+    
+    MissileComponent_t* pMissile = m_pGameState->GetMissile(idMissile);
+    if (pMissile == nullptr) {
+        Logger::FormatErr("Spawned non-missile entity as missile");
+        return;
+    }
+
+    pMissile->idOwner = ctx.idCaster;
+    vec2Destination = vec2SpawnLocation + (vec2Destination - vec2SpawnLocation).ScaleToLength(pMissile->nMaxDistance);
+    pMissile->vec3Target = Vector3(vec2Destination.x, 0, vec2Destination.y);
+
+    if (TeamComponent_t* pSpawnerTeam = m_pGameState->GetTeam(ctx.idCaster)) {
+        m_pGameState->AddTeam(idMissile)->eTeam = pSpawnerTeam->eTeam;
+    }
+
+    m_pGameState->AddSpellPayload(idMissile)->ctx = ctx;
+}
+
+bool CSpellCastApi::CanAffect(UnitId idTarget, SpellCastContext_t ctx) {
+    TeamComponent_t* pTeam = m_pGameState->GetTeam(ctx.idCaster);
+    TeamComponent_t* pOtherTeam = m_pGameState->GetTeam(idTarget);
+    if (idTarget == ctx.idCaster || pOtherTeam == nullptr) {
+        return false;
+    }
+    if (pTeam->eTeam == pOtherTeam->eTeam) {
+        // TODO pick targets better
+        return false;
+    }
+    return true;
+}
+
+void CSpellCastApi::ApplyHit(UnitId idTarget, SpellCastContext_t ctx) {
+    SpellCastComponent_t* pSpellComp = m_pGameState->GetSpellCast(ctx.idCaster);
+
+    if (pSpellComp == nullptr) {
+        Logger::FormatErr("Invalid spell hit: caster with id %d does not have a spell cast component", ctx.idCaster);
+        return;
+    }
+
+    CSpellCastApi api = CSpellCastApi(m_pGameState);
+    for(ImpactEffectDamage_t damageEffect : ctx.abilityData.effect.vecDamageEffects) {
+        api.ApplyDamage(ctx.idCaster, idTarget, damageEffect.vecDamage[0]);
+    }
+
+    for(ImpactEffectHeal_t healEffect : ctx.abilityData.effect.vecHealEffects) {
+        api.ApplyHeal(ctx.idCaster, idTarget, healEffect.vecHeal[0]);
+    }
+
+    for (ImpactEffectSpawn_t spawnEffect : ctx.abilityData.effect.vecSpawnEffects) {
+        api.SpawnEntity(ctx.idCaster, spawnEffect.strTemplateId, ctx.vec2Target);
+    }
+
+    m_pGameState->EmitEvent(CSpellHitEvent(idTarget, ctx.abilityData.strId));
+}

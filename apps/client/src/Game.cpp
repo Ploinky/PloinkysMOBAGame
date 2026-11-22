@@ -255,8 +255,8 @@ void Game::Update(float dt) {
     }
 
     for (int i = 0; i < 4; i++) {
-        if (cooldowns[i] > 0) {
-            cooldowns[i] -= dt;
+        if (m_game.cooldowns[i] > 0) {
+            m_game.cooldowns[i] -= dt;
         }
     }
 
@@ -480,8 +480,8 @@ void Game::RenderGameUI(CRenderer* renderer) {
 
         renderer->DrawRect(x, y, 50, 50, black);
         renderer->DrawImage(x + 1, y + 1, 48, 48, m_game.m_vecAbilities.at(0).hIcon);
-        if (cooldowns[0] != -1) {
-            float cd_remaining = (float)cooldowns[0] / (float)total_cooldowns[0];
+        if (m_game.cooldowns[0] != -1) {
+            float cd_remaining = (float)m_game.cooldowns[0] / (float)m_game.total_cooldowns[0];
             renderer->RenderPartialCover(x + 1, y + 1, 48, 48, cd_remaining);
         }
         renderer->RenderText(x, y, 50, 50, "Q");
@@ -489,8 +489,8 @@ void Game::RenderGameUI(CRenderer* renderer) {
         x = windowWidth_ / 2 - 55;
         renderer->DrawRect(x, y, 50, 50, black);
         renderer->DrawImage(x + 1, y + 1, 48, 48, m_game.m_vecAbilities.at(1).hIcon);
-        if (cooldowns[1] != -1) {
-            float cd_remaining = (float)cooldowns[1] / (float)total_cooldowns[1];
+        if (m_game.cooldowns[1] != -1) {
+            float cd_remaining = (float)m_game.cooldowns[1] / (float)m_game.total_cooldowns[1];
             renderer->RenderPartialCover(x + 1, y + 1, 48, 48, cd_remaining);
         }
         renderer->RenderText(x, y, 50, 50, "W");
@@ -498,8 +498,8 @@ void Game::RenderGameUI(CRenderer* renderer) {
         x = windowWidth_ / 2 + 5;
         renderer->DrawRect(x, y, 50, 50, black);
         renderer->DrawImage(x + 1, y + 1, 48, 48, m_game.m_vecAbilities.at(2).hIcon);
-        if (cooldowns[2] != -1) {
-            float cd_remaining = (float)cooldowns[2] / (float)total_cooldowns[2];
+        if (m_game.cooldowns[2] != -1) {
+            float cd_remaining = (float)m_game.cooldowns[2] / (float)m_game.total_cooldowns[2];
             renderer->RenderPartialCover(x + 1, y + 1, 48, 48, cd_remaining);
         }
         renderer->RenderText(x, y, 50, 50, "E");
@@ -507,8 +507,8 @@ void Game::RenderGameUI(CRenderer* renderer) {
         x = windowWidth_ / 2 + 65;
         renderer->DrawRect(x, y, 50, 50, black);
         renderer->DrawImage(x + 1, y + 1, 48, 48, m_game.m_vecAbilities.at(3).hIcon);
-        if (cooldowns[3] != -1) {
-            float cd_remaining = (float)cooldowns[3] / (float)total_cooldowns[3];
+        if (m_game.cooldowns[3] != -1) {
+            float cd_remaining = (float)m_game.cooldowns[3] / (float)m_game.total_cooldowns[3];
             renderer->RenderPartialCover(x + 1, y + 1, 48, 48, cd_remaining);
         }
         renderer->RenderText(x, y, 50, 50, "R");

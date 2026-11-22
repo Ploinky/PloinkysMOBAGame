@@ -44,6 +44,10 @@ typedef struct {
 } ImpactEffectSpawn_t;
 
 typedef struct {
+    std::string strMissileId;
+} AbilityMissile_t;
+
+typedef struct {
     std::vector<ImpactEffectDamage_t> vecDamageEffects;
     std::vector<ImpactEffectHeal_t> vecHealEffects;
     std::vector<ImpactEffectFX_t> vecFXEffects;
@@ -60,6 +64,7 @@ public:
     float fCastTime;
     float fCastPoint;
     float fCooldown;
+    std::optional<AbilityMissile_t> optMissile;
     ImpactEffect_t effect;
     std::string iconId;
 };

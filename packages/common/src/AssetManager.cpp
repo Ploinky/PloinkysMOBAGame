@@ -133,9 +133,15 @@ CAbilityData AssetManager::LoadAbility(pugi::xml_node& abilityDataNode) {
     abilityData.fCastTime = targetInfoNode.attribute("cast_time").as_int();
     abilityData.fCastPoint = targetInfoNode.attribute("cast_point").as_int();
     abilityData.fCooldown = targetInfoNode.attribute("cooldown").as_int();
+    
+    pugi::xml_node missileNode = abilityDataNode.child("missile");
+    if (missileNode) {
+        AbilityMissile_t missile;
+        missile.strMissileId = missileNode.attribute("id").as_string();
+        abilityData.optMissile.emplace(missile);
+    }
 
     pugi::xml_node onImpactNode = abilityDataNode.child("on_impact");
-
     if(onImpactNode) {
         for(pugi::xml_node onImpactEffectNode : onImpactNode.children()) {
             if(!strcmp(onImpactEffectNode.name(), "damage")) {

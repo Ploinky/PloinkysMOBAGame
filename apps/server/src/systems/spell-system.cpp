@@ -137,35 +137,12 @@ void CSpellSystem::OnSpellCast(CServerGameState* pGameState, const CSpellCastEve
     // TODO
     // pSpellComp->vecSpellSlots.at(evt.m_spellCtx->nSpellIndex).pSpell->OnCast(CSpellCastApi(pGameState), evt.m_spellCtx);
 
-    if(evt.m_spellCtx.abilityData.eTargetType == EAbilityTargetType::UNIT) {
-        SpellHit(pGameState, evt.m_spellCtx);
-    } else if (evt.m_spellCtx.abilityData.eTargetType == EAbilityTargetType::POINT) {
-        SpellHit(pGameState, evt.m_spellCtx);
-    }
-}
-
-void CSpellSystem::SpellHit(CServerGameState* pGameState, SpellCastContext_t ctx) {
-    SpellCastComponent_t* pSpellComp = pGameState->GetSpellCast(ctx.idCaster);
-
-    if (pSpellComp == nullptr) {
-        Logger::FormatErr("Invalid spell hit: caster with id %d does not have a spell cast component", ctx.idCaster);
-        return;
-    }
-
     CSpellCastApi api = CSpellCastApi(pGameState);
-    for(ImpactEffectDamage_t damageEffect : ctx.abilityData.effect.vecDamageEffects) {
-        api.ApplyDamage(ctx.idCaster, ctx.idTarget, damageEffect.vecDamage[0]);
+    if (evt.m_spellCtx.abilityData.optMissile.has_value()) {
+        api.SpawnSpellMissile(evt.m_spellCtx);
+    } else {
+        api.ApplyHit(evt.m_spellCtx.idTarget, evt.m_spellCtx);
     }
-
-    for(ImpactEffectHeal_t healEffect : ctx.abilityData.effect.vecHealEffects) {
-        api.ApplyHeal(ctx.idCaster, ctx.idTarget, healEffect.vecHeal[0]);
-    }
-
-    for (ImpactEffectSpawn_t spawnEffect : ctx.abilityData.effect.vecSpawnEffects) {
-        api.SpawnEntity(ctx.idCaster, spawnEffect.strTemplateId, ctx.vec2Target);
-    }
-
-    pGameState->EmitEvent(CSpellHitEvent(ctx.idTarget, ctx.abilityData.strId));
 }
 
 void CSpellSystem::TryCastSpell(CServerGameState* pGameState, SpellCastContext_t spellCtx) {
@@ -231,6 +208,11 @@ void CSpellSystem::TryCastSpell(CServerGameState* pGameState, SpellCastContext_t
 
 bool CSpellSystem::CheckTargetFilters(CServerGameState* pGameState, SpellCastContext_t ctx) {
     bool bAllowed = false;
+
+    if (ctx.abilityData.eTargetType == EAbilityTargetType::POINT) {
+        // TODO should not always be true, maybe
+        return true;
+    }
 
     if (ctx.abilityData.eTargetRelations.size()) {
         TeamComponent_t* pTargetTeam = pGameState->GetTeam(ctx.idTarget);

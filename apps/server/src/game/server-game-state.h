@@ -38,6 +38,7 @@ public:
     REGISTER_COMPONENT_TYPE(Pickupable)
     REGISTER_COMPONENT_TYPE(Respawn)
     REGISTER_COMPONENT_TYPE(SpellCast)
+    REGISTER_COMPONENT_TYPE(SpellPayload)
     REGISTER_COMPONENT_TYPE(Useable)
 
     uint64_t CurrentTick = 0;
